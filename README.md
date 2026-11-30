@@ -1,6 +1,6 @@
 # 智脑X（zhino-x）
 
-[![Version](https://img.shields.io/badge/version-v2.0.1-6c5ce7.svg)](https://github.com/DeathKne111/zhino-x/releases/tag/v2.0.1)
+[![Version](https://img.shields.io/badge/version-v2.0.2-6c5ce7.svg)](https://github.com/DeathKne111/zhino-x/releases/tag/v2.0.2)
 [![Upstream](https://img.shields.io/badge/upstream-zhino--script%20A5.5.0-0984e3.svg)](https://github.com/sillytavner-jpg/zhino-script)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](./LICENSE)
 [![Non-Commercial](https://img.shields.io/badge/免费开源-严禁倒卖商用-d63031.svg)](./NOTICE.md)
@@ -42,7 +42,7 @@
 
 ### 3. 解梦模块（Ny-Sigon 深度剖析 + 三块独立编辑）
 - **原生多段深度剖析**：解除单行 JSON 与「每维一句话」限制，支持原生 `[Matrix]` / `[偏好风格]` / `[剧情建议]` 多段展开；`[偏好风格]` 按 `[WritingStyle]` 范式从六维反推剧情质感，绝不干涉预设文笔。
-- **8 段消息链精确对齐**：`user_input` 精确落在 `<分析文本>` 标签内；喂入最近 15 轮清洗后对话 + 大总结时间线 `<summary>` + 上次六维 `<previous_matrix>` + Roll 次数信号。
+- **8 段消息链精确对齐**：`user_input` 精确落在 `<分析文本>` 标签内；喂入最近 15–30 轮完整正文（仅剥离 `<cot>`/`<think>` 思维链，绝不截断回复）+ 大总结时间线 `<summary>` + 活跃线索账本 `<story_ledger>` + 上轮剧情建议 `<previous_plot>` + Roll 次数信号；每轮基于客观事实干净重算六维侧写，回归原版 Ny-Sigon 冷静中性学术基调。
 - **三块独立可编辑 & 撤回持久化**：基于标准 Vue 3 `defineComponent + h()` 响应式子组件实现，六维解析 / 剧情建议 / 偏好风格均可独立编辑保存并同步预设槽位；撤回支持清空最后一条并持久化，空状态可一键恢复。
 
 ### 4. 全分块自然人话槽位注入 & MVU 零残留清理
@@ -67,17 +67,17 @@
 
 1. 下载或复制薄壳文件链接：
    ```text
-   https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.1/zhino-x-v2.0.1.json
+   https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.2/zhino-x-v2.0.2.json
    ```
-2. 打开 SillyTavern / TauriTavern → **扩展** → **酒馆助手（Tavern Helper）** → **脚本库** → **导入**，选择 `zhino-x-v2.0.1.json` 并启用。
-3. 刷新页面即可生效（控制台/日志出现 `智脑X v2.0.1 已加载`）。
+2. 打开 SillyTavern / TauriTavern → **扩展** → **酒馆助手（Tavern Helper）** → **脚本库** → **导入**，选择 `zhino-x-v2.0.2.json` 并启用。
+3. 刷新页面即可生效（控制台/日志出现 `智脑X v2.0.2 已加载`）。
 
 ### 方式二：手动新建 / 修改脚本链接（CDN）
 
 在酒馆助手脚本库中新建或编辑已有「智脑」脚本，将内容替换为：
 
 ```js
-import 'https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.1/dist/index.js'
+import 'https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.2/dist/index.js'
 ```
 
 ### 方式三：本地文件加载
