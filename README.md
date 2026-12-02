@@ -1,6 +1,6 @@
 # 智脑X（zhino-x）
 
-[![Version](https://img.shields.io/badge/version-v2.0.3-6c5ce7.svg)](https://github.com/DeathKne111/zhino-x/releases/tag/v2.0.3)
+[![Version](https://img.shields.io/badge/version-v2.0.4-6c5ce7.svg)](https://github.com/DeathKne111/zhino-x/releases/tag/v2.0.4)
 [![Upstream](https://img.shields.io/badge/upstream-zhino--script%20A5.5.0-0984e3.svg)](https://github.com/sillytavner-jpg/zhino-script)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](./LICENSE)
 [![Non-Commercial](https://img.shields.io/badge/免费开源-严禁倒卖商用-d63031.svg)](./NOTICE.md)
@@ -41,9 +41,9 @@
 - **编辑防脏向量**：修改记忆正文时自动清除过期向量，仅改时间或切换核心标记时保留原向量。
 
 ### 3. 解梦模块（Ny-Sigon 深度剖析 + 三块独立编辑）
-- **原生多段深度剖析**：解除单行 JSON 与「每维一句话」限制，支持原生 `[Matrix]` / `[偏好风格]` / `[剧情建议]` 多段展开；`[偏好风格]` 按 `[WritingStyle]` 范式从六维反推剧情质感，绝不干涉预设文笔。
-- **8 段消息链精确对齐**：`user_input` 精确落在 `<分析文本>` 标签内；喂入最近 15–30 轮完整正文（仅剥离 `<cot>`/`<think>` 思维链，绝不截断回复）+ 大总结时间线 `<summary>` + 活跃线索账本 `<story_ledger>` + 上轮剧情建议 `<previous_plot>` + Roll 次数信号；每轮基于客观事实干净重算六维侧写，回归原版 Ny-Sigon 冷静中性学术基调。
-- **三块独立可编辑 & 撤回持久化**：基于标准 Vue 3 `defineComponent + h()` 响应式子组件实现，六维解析 / 剧情建议 / 偏好风格均可独立编辑保存并同步预设槽位；撤回支持清空最后一条并持久化，空状态可一键恢复。
+- **100% 对齐原版 Ny-Sigon 纯净结构**：完全不导入任何上一轮解梦内容，砍除角色档案、上轮建议与 Roll 信号等场外噪音，只喂「人设（空时自动兜底读取酒馆原生 Persona）+ 大总结历史时间线 `<summary>` + 最近 15 轮（30 条消息）极简剧本流」（剥离 `<cot>`/`<think>`/`<statusblock>`/`<options>`，绝不截断 AI 回复正文）；保留原版 `[summary]` 前置思维脚手架（默认折叠抽查，不覆盖大总结）。
+- **原版笔法重写 `[偏好风格]` + 独立 `[伏笔与约定]` 栏**：`[偏好风格]` 严格仿照原版 `[WritingStyle]` 笔法撰写（氛围与基调 / 节奏与信息 / 互动与关系 / 冲突与回报，绝不干涉预设文笔）；原大总结的约定 / 伏笔 / 信息差迁入解梦末尾单开独立栏，并无缝联通至 `<grand_summary>` 末尾按在场角色过滤注入。
+- **四块独立可编辑 & 撤回持久化**：基于标准 Vue 3 `defineComponent + h()` 响应式子组件实现，六维解析 / 剧情建议 / 偏好风格 / 伏笔与约定均可独立编辑保存；顶部可随时展开抽查「本轮提炼（思维脚手架）」；撤回支持清空最后一条并一键恢复。
 
 ### 4. 全分块自然人话槽位注入 & MVU 零残留清理
 - **原地定位桩替换**：`<!--ZHINO_...-->` 槽位原地精准填充，无数据或开关未开时自动清理并输出清晰诊断日志（明确标注「设置中『xxx』未开启」）。
@@ -53,7 +53,7 @@
 ### 5. 多角色防爆、动态人设三层、一键迁移新会话与反代兼容
 - **多角色在场分级与 Token 防爆**：自动剔除泛称别名干扰，结合「最新用户输入 + 上一楼 AI」将角色分为真正在场（Primary，可配置单轮上限默认 5 人）与顺口提及远场（Mentioned，不注动态人设、跳过链 2、最多注极简核心背景），五路注入（记忆 / 动态人设 / 活跃线索账本 / 关系档案 / 知识图谱）全面统一限流，保护原预设质量。
 - **动态人设 V2 三层架构与自动精简闭环**：新增受保护的「★ 永久 / 长期质变层」（只增/演化不覆盖，防过度纠偏洗白），与当前事实层、表现层清晰分离；修掉回空误清空与整条覆写丢字段问题并新增撤回快照；大总结与角色记忆可只读隔离参考动态人设（未开启时零依赖），大总结完成后后台自动对本批出场角色轻量精简去重并死守永久改变。
-- **大总结「活跃线索账本」与时光轴卡片**：时间线注入补打 `（在场：...）`；新增轻量增量式 `storyLedger`（未完约定 / 活跃伏笔 / 信息差，解决即销账、上限 10 条、按在场角色过滤注入），并在时光轴顶部提供查看、一键销账与手动新增卡片。
+- **大总结轻量化聚焦 & 线索迁入解梦闭环**：大总结专心输出连续时间线（注入补打 `（在场：...）`）与纯地点/物品库增量；未完约定、活跃伏笔与信息差由解梦独立栏按每轮全局梳理，并在 `<grand_summary>` 末尾按在场角色过滤注入。
 - **一键迁移到同角色卡新会话**：在「设置 → 数据管理」顶部原子新建同一角色卡 `.jsonl` 会话——跳过全部隐藏楼层、保留全部非隐藏楼层与全量智脑数据及 Int8 向量、自动重映射所有楼层游标与图谱基线、原会话一字不动，写入后一键切入新会话。
 - **OpenAI 协议后端代理自动回退**：直连优先，遇 CORS 或网络拦截自动切换酒馆同源后端代理（附 `type: 'quiet'`，自动兼容 `400` 非标参数重试，支持 API 测试与手填模型名）。
 - **Nudge 真实用户输入全链路还原**：优先读取楼层 `extra.qqz_nudge.text`（兜底 `<nudge>`），开聊自动回补历史 `userInputRecords` 并打印计数进度。
@@ -67,17 +67,17 @@
 
 1. 下载或复制薄壳文件链接：
    ```text
-   https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.3/zhino-x-v2.0.3.json
+   https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.4/zhino-x-v2.0.4.json
    ```
-2. 打开 SillyTavern / TauriTavern → **扩展** → **酒馆助手（Tavern Helper）** → **脚本库** → **导入**，选择 `zhino-x-v2.0.3.json` 并启用。
-3. 刷新页面即可生效（控制台/日志出现 `智脑X v2.0.3 已加载`）。
+2. 打开 SillyTavern / TauriTavern → **扩展** → **酒馆助手（Tavern Helper）** → **脚本库** → **导入**，选择 `zhino-x-v2.0.4.json` 并启用。
+3. 刷新页面即可生效（控制台/日志出现 `智脑X v2.0.4 已加载`）。
 
 ### 方式二：手动新建 / 修改脚本链接（CDN）
 
 在酒馆助手脚本库中新建或编辑已有「智脑」脚本，将内容替换为：
 
 ```js
-import 'https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.3/dist/index.js'
+import 'https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.4/dist/index.js'
 ```
 
 ### 方式三：本地文件加载
