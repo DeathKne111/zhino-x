@@ -3,8 +3,8 @@
   "loading_order": 5,
   "js": "dist/index.js",
   "author": "DeathKne111",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "license": "CC-BY-NC-SA-4.0",
   "homepage": "https://github.com/DeathKne111/zhino-x",
-  "description": "智脑X（基于明月秋青/智脑 A5.5.0 深度重构）：融合大总结与纯地点/物品图谱、多角色在场分级防Token爆炸、动态人设V2三层(永久质变层+防洗白+自动轻量精简+撤回快照)、全量角色记忆/时间线/图谱三路向量召回与Rerank重排(Int8压缩+宽进严出)、原版味Ny-Sigon纯净深度解梦(前置提炼脚手架+仿WritingStyle偏好风格+独立伏笔与约定栏)、一键迁移至同角色卡新会话。"
+  "description": "智脑X（基于明月秋青/智脑 A5.5.0 深度重构）：融合大总结与纯地点/物品图谱、全性格中性动态人设V3(硬锁本我锚点+跨来源原设关联+老档回溯建档+零断档衔接与退档自动回滚)、全项目预设拆标签总闸门净化、全量向量召回与Rerank重排(Int8压缩)、原版味Ny-Sigon深度解梦(独立伏笔与约定栏)、一键迁移至同角色卡新会话。"
 }
