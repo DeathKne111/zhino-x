@@ -1,6 +1,6 @@
 # 智脑X（zhino-x）
 
-[![Version](https://img.shields.io/badge/version-v2.0.5-6c5ce7.svg)](https://github.com/DeathKne111/zhino-x/releases/tag/v2.0.5)
+[![Version](https://img.shields.io/badge/version-v2.0.6-6c5ce7.svg)](https://github.com/DeathKne111/zhino-x/releases/tag/v2.0.6)
 [![Upstream](https://img.shields.io/badge/upstream-zhino--script%20A5.5.0-0984e3.svg)](https://github.com/sillytavner-jpg/zhino-script)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](./LICENSE)
 [![Non-Commercial](https://img.shields.io/badge/免费开源-严禁倒卖商用-d63031.svg)](./NOTICE.md)
@@ -27,6 +27,10 @@
 - **移除每楼小总结，融合大总结**：彻底清除每楼一次的小总结链路；`Sn()` 单次请求统筹「客观时间轴 + 地点库 + 物品库」，`Wn()` 并发生成角色第一人称记忆；自动 / 手动 / 批量三入口统一合并图谱与建向量。
 - **纯「地点 + 物品」精简图谱**：移除冗余的角色位置、道路关系、关系网、NPC 小传与关系档案注入开关，专注高准确率的地点与物品归属追踪。
 - **角色记忆「当时情感温度」保真**：强化 `Wn()` 第一人称记忆书写规范（事与情一体、忠于当下心境不事后洗白，保留约定与挂念 / 心结与伏笔 / 秘密与信息差），让角色长对话后既不失忆、也不丢当时的情绪余温。
+- **大总结与角色记忆防截断、全通道 NSFW 拆包与防串角铁闸（v2.0.6）**：
+  - **截断零容忍**：不事前拆包、100% 保留角色记忆深度思考、平时 0 额外请求；检测到 `finish_reason=length` 或 JSON 未闭合时自动触发最多 2 轮无缝续写（首尾重叠去重缝合）；极极端仍未闭合时大总结自动按楼层二分合并、角色记忆剔除半残末尾角色定向补全（含龙套防幻觉声明）；某步失败自动缓存 `partial` 半成品，重跑跳过已完成步；
+  - **多候选解析 + 全通道 NSFW 拆包**：修复 `</thinking>` 偏移错切 `{`、`[第1部分]` 抢占 JSON、双代码块丢其一、漏 `===` 吞并下角色等顽疾；全通道合并主 JSON / 多块 JSON / 角色内嵌 `nsfw` / 对象数组 `{date, content}` / `<nsfw_memory>` / Markdown NSFW 段，且合并不覆盖历史偏好；
+  - **姓名净化与防串角**：自动洗净尾随破折号/装饰符号（如 `名———`、`名 —— 副标题`、`**名**`）防重名分裂，封堵危险后缀与泛称/歧义别名误路由，新增第一人称串角指纹自检与角色页「重名体检 / 重名清理」一键无损合并。
 - **大总结撤回与恢复彻底修复**：
   - 修复撤回大总结后游标 `lastSummaryAtMessageId` 读到旧缓存卡死、导致始终显示「0 条可总结」的致命 Bug，并内置**旧脏存档自动自愈校准**；
   - 点「撤回」自动取消隐藏本轮覆盖楼层（不误放上一轮已隐藏楼层）；点「恢复」自动重新隐藏并刷新 UI；允许撤回失败的 V1 总结。
@@ -72,17 +76,17 @@
 
 1. 下载或复制薄壳文件链接：
    ```text
-   https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.5/zhino-x-v2.0.5.json
+   https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.6/zhino-x-v2.0.6.json
    ```
-2. 打开 SillyTavern / TauriTavern → **扩展** → **酒馆助手（Tavern Helper）** → **脚本库** → **导入**，选择 `zhino-x-v2.0.5.json` 并启用。
-3. 刷新页面即可生效（控制台/日志出现 `智脑X v2.0.5 已加载`）。
+2. 打开 SillyTavern / TauriTavern → **扩展** → **酒馆助手（Tavern Helper）** → **脚本库** → **导入**，选择 `zhino-x-v2.0.6.json` 并启用。
+3. 刷新页面即可生效（控制台/日志出现 `智脑X v2.0.6 已加载`）。
 
 ### 方式二：手动新建 / 修改脚本链接（CDN）
 
 在酒馆助手脚本库中新建或编辑已有「智脑」脚本，将内容替换为：
 
 ```js
-import 'https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.5/dist/index.js'
+import 'https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.6/dist/index.js'
 ```
 
 ### 方式三：本地文件加载
