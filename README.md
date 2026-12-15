@@ -1,6 +1,6 @@
 # 智脑X（zhino-x）
 
-[![Version](https://img.shields.io/badge/version-v2.0.7-6c5ce7.svg)](https://github.com/DeathKne111/zhino-x/releases/tag/v2.0.7)
+[![Version](https://img.shields.io/badge/version-v2.0.8-6c5ce7.svg)](https://github.com/DeathKne111/zhino-x/releases/tag/v2.0.8)
 [![Upstream](https://img.shields.io/badge/upstream-zhino--script%20A5.5.0-0984e3.svg)](https://github.com/sillytavner-jpg/zhino-script)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](./LICENSE)
 [![Non-Commercial](https://img.shields.io/badge/免费开源-严禁倒卖商用-d63031.svg)](./NOTICE.md)
@@ -27,6 +27,11 @@
 - **移除每楼小总结，融合大总结**：彻底清除每楼一次的小总结链路；`Sn()` 单次请求统筹「客观时间轴 + 地点库 + 物品库」，`Wn()` 并发生成角色第一人称记忆；自动 / 手动 / 批量三入口统一合并图谱与建向量。
 - **纯「地点 + 物品」精简图谱**：移除冗余的角色位置、道路关系、关系网、NPC 小传与关系档案注入开关，专注高准确率的地点与物品归属追踪。
 - **角色记忆「当时情感温度」保真**：强化 `Wn()` 第一人称记忆书写规范（事与情一体、忠于当下心境不事后洗白，保留约定与挂念 / 心结与伏笔 / 秘密与信息差），让角色长对话后既不失忆、也不丢当时的情绪余温。
+- **大总结与角色记忆纯净分工、无硬上下限 & 方案 A 无损记忆合并精简（v2.0.8）**：
+  - **提示词纯净瘦身与职责错位互补**：`We()`（-72%）、`Sn()`（-25%）、`Wn()`（-36%）全面去冗提纯并清除全部残留外来示例名；确立「大总结记客观编年史 + 物品静态底账，角色记忆写第一人称主观心镜与心结信息差」的清晰分工，同场连续亲密戏收敛合并且 NSFW 详情单一归口至 `nsfwMemories`，彻底消除时间线 / SFW / NSFW 三写重复；
+  - **取消角色记忆单轮生成硬上下限**：彻底移除角色记忆单轮生成条数的硬下限与硬上限（保留 5 步深度 `<thinking>` 与核心判定 5 标准，保留「近期 N 轮全量注入保护」滑块），由 AI 按本批实际戏份自由决定条数——主角充分写全不遗漏、客串配角不凑数注水；
+  - **跨轮全量记忆衔接、神经链 2-gram 去重 & 物品库防穿帮**：修复三处大总结入口跨轮漏喂隔轮角色旧核心记忆的暗坑并对齐主角正文真实称呼；主对话神经链链 1 / 链 2 全面接入 2-gram 近似去重并标示 `★` 核心记忆层级；物品 `brief` 与动态状态彻底解耦（静态物理特征不写临时计划，过期 `statusDetail` 及时刷新且同步清理旧向量缓存）；
+  - **方案 A 记忆合并精简引擎（默认手动、热区保护、一键无损撤销）**：大总结面板新增 **「✨ 记忆合并精简」** 弹窗（相对面板自适应防裁切、支持 `Esc` 关闭与已选规模实时预览），支持按连续轮次合并提纯远期旧总结、按角色分批无损去重保核心（含核心防丢回标与异常坍缩拦截）、NSFW 特征去重、物品库过期状态巡检与单轮独立「轻量巡检」模式；设置页召回区提供默认关闭的自动合并开关与 2–10 轮周期配置；冷区合并卷逐卷隔离永不误展开为热区，撤销采用栈序安全防护并在后续产生新总结时自动保护后续新增物品与 NSFW 数据。
 - **大总结与角色记忆防截断、全通道 NSFW 拆包与防串角铁闸（v2.0.6）**：
   - **截断零容忍**：不事前拆包、100% 保留角色记忆深度思考、平时 0 额外请求；检测到 `finish_reason=length` 或 JSON 未闭合时自动触发最多 2 轮无缝续写（首尾重叠去重缝合）；极极端仍未闭合时大总结自动按楼层二分合并、角色记忆剔除半残末尾角色定向补全（含龙套防幻觉声明）；某步失败自动缓存 `partial` 半成品，重跑跳过已完成步；
   - **多候选解析 + 全通道 NSFW 拆包**：修复 `</thinking>` 偏移错切 `{`、`[第1部分]` 抢占 JSON、双代码块丢其一、漏 `===` 吞并下角色等顽疾；全通道合并主 JSON / 多块 JSON / 角色内嵌 `nsfw` / 对象数组 `{date, content}` / `<nsfw_memory>` / Markdown NSFW 段，且合并不覆盖历史偏好；
@@ -75,17 +80,17 @@
 
 1. 下载或复制薄壳文件链接：
    ```text
-   https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.7/zhino-x-v2.0.7.json
+   https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.8/zhino-x-v2.0.8.json
    ```
-2. 打开 SillyTavern / TauriTavern → **扩展** → **酒馆助手（Tavern Helper）** → **脚本库** → **导入**，选择 `zhino-x-v2.0.7.json` 并启用。
-3. 刷新页面即可生效（控制台/日志出现 `智脑X v2.0.7 已加载`）。
+2. 打开 SillyTavern / TauriTavern → **扩展** → **酒馆助手（Tavern Helper）** → **脚本库** → **导入**，选择 `zhino-x-v2.0.8.json` 并启用。
+3. 刷新页面即可生效（控制台/日志出现 `智脑X v2.0.8 已加载`）。
 
 ### 方式二：手动新建 / 修改脚本链接（CDN）
 
 在酒馆助手脚本库中新建或编辑已有「智脑」脚本，将内容替换为：
 
 ```js
-import 'https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.7/dist/index.js'
+import 'https://cdn.jsdelivr.net/gh/DeathKne111/zhino-x@v2.0.8/dist/index.js'
 ```
 
 ### 方式三：本地文件加载
